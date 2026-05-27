@@ -1,57 +1,43 @@
 ﻿using System;
+using System.Collections.Generic;
 
 class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Sistema de Cafeteria");
+        // lista basada en la superclase
+        List<Bebida> pedido = new List<Bebida>();
 
-        Console.WriteLine("\nIngresa los datos de la primera bebida");
-        Console.Write("Nombre: ");
-        string nombre1 = Console.ReadLine();
+        // bebidas calientes
+        pedido.Add(new BebidaCaliente("Cafe Americano", "Grande", 90.5f, 45));
+        pedido.Add(new BebidaCaliente("Chocolate", "Mediano", 95f, 50));
 
-        Console.Write("Tamano: ");
-        string tamano1 = Console.ReadLine();
+        // bebidas frias
+        pedido.Add(new BebidaFria("Frappe", "Grande", 6, 70));
+        pedido.Add(new BebidaFria("Cafe Helado", "Mediano", 4, 55));
+        pedido.Add(new BebidaFria("Te Helado", "Chico", 3, 40));
 
-        Console.Write("Precio: ");
-        double precio1 = Convert.ToDouble(Console.ReadLine());
+        double total = 0;
 
-        Bebida bebida1 = new Bebida(nombre1, tamano1, precio1);
+        // polimorfismo
+        foreach (Bebida bebida in pedido)
+        {
+            Console.WriteLine(bebida.preparar());
 
-        Console.WriteLine("\nIngresa los datos de la segunda bebida");
-        Console.Write("Nombre: ");
-        string nombre2 = Console.ReadLine();
+            // pattern matching
+            if (bebida is BebidaCaliente caliente)
+            {
+                if (caliente.Temperatura > 88)
+                {
+                    Console.WriteLine("[!] ADVERTENCIA: ¡Cuidado, bebida muy caliente!");
+                }
+            }
 
-        Console.Write("Tamano: ");
-        string tamano2 = Console.ReadLine();
+            total += bebida.Precio;
 
-        Console.Write("Precio: ");
-        double precio2 = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine();
+        }
 
-        Bebida bebida2 = new Bebida(nombre2, tamano2, precio2);
-
-        Console.WriteLine("\nIngresa los datos de la tercera bebida");
-        Console.Write("Nombre: ");
-        string nombre3 = Console.ReadLine();
-
-        Console.Write("Tamano: ");
-        string tamano3 = Console.ReadLine();
-
-        Console.Write("Precio: ");
-        double precio3 = Convert.ToDouble(Console.ReadLine());
-
-        Bebida bebida3 = new Bebida(nombre3, tamano3, precio3);
-
-        Console.WriteLine(bebida2.aplicarDescuento(15));
-
-        Console.WriteLine(bebida1.preparar());
-        Console.WriteLine(bebida2.preparar());
-        Console.WriteLine(bebida3.preparar());
-
-        Console.WriteLine();
-
-        Console.WriteLine(bebida1.mostrarDescripcion());
-        Console.WriteLine(bebida2.mostrarDescripcion());
-        Console.WriteLine(bebida3.mostrarDescripcion());
+        Console.WriteLine("Total del pedido: $" + total);
     }
 }

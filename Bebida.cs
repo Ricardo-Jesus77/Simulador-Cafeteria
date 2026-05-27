@@ -3,9 +3,15 @@
 class Bebida
 {
     // atributos
-    private string nombre;
-    private string tamano;
-    private double precio;
+    protected string nombre;
+    protected string tamano;
+    protected double precio;
+
+    // propiedades
+    public double Precio
+    {
+        get { return precio; }
+    }
 
     // constructor
     public Bebida(string nombre, string tamano, double precio)
@@ -15,8 +21,8 @@ class Bebida
         this.precio = precio;
     }
 
-    // metodo preparar
-    public string preparar()
+    // metodo virtual
+    public virtual string preparar()
     {
         return "\nPreparando un " + nombre + " tamano " + tamano + "...";
     }
